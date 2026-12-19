@@ -9,15 +9,18 @@ def tree():
     shell("uiautomator","dump","/sdcard/stardive-ui.xml")
     return ET.fromstring(shell("cat","/sdcard/stardive-ui.xml")).iter("node")
 def select(s,field="text"):
-    nodes=[n for n in tree() if n.attrib.get(field)==s]
-    assert nodes,s
-    return nodes[0]
+    for attempt in range(4):
+        nodes=[n for n in tree() if n.attrib.get(field)==s]
+        if nodes: return nodes[0]
+        time.sleep(1)
+    raise AssertionError(s)
 def tap(node):
     x,y,X,Y=map(int,re.findall(r"\d+",node.attrib["bounds"]))
     shell("input","tap",str((x+X)//2),str((y+Y)//2))
 def type_on_fresh_launch(text):
     shell("am","force-stop","io.stardive.android")
     shell("am","start","-W","-n","io.stardive.android/.MainActivity")
+    time.sleep(2)
     tap(select("android.widget.EditText","class"))
     shell("input","text",text.replace(" ","%s"))
     shell("input","keyevent","4")
