@@ -192,3 +192,7 @@ Each package has its own tests, which run on the Mac without a phone: `cd Core/A
 ## License
 
 Stardive's source code uses the [Apache License 2.0](LICENSE). Touch input and screen reading on the phone are provided by [iCTRL](https://github.com/OpenMinis/iCTRL) by OpenMinis, also Apache 2.0, included in `vendor/iCTRL` with changes for grouped taps and text entry; see [`vendor/VENDORED.md`](vendor/VENDORED.md). Stardive isn't affiliated with or endorsed by OpenAI.
+
+## Android port
+
+This fork contains an independent [native Android port](android/README.md) under `android/`. The upstream iPhone target is unchanged.

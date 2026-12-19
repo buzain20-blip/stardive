@@ -14,3 +14,11 @@ __pycache__/
 
 # Per-developer settings
 tools/dev-keys.local.sh
+
+# Android local and build state
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.keystore
+*.jks
