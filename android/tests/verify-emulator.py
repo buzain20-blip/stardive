@@ -19,7 +19,7 @@ def tap(node):
     shell("input","tap",str((x+X)//2),str((y+Y)//2))
 def type_on_fresh_launch(text):
     shell("am","force-stop","io.stardive.android")
-    shell("am","start","-W","-n","io.stardive.android/.MainActivity")
+    shell("am","start","-W","-f","0x10008000","-n","io.stardive.android/.MainActivity")
     time.sleep(2)
     tap(select("android.widget.EditText","class"))
     shell("input","text",text.replace(" ","%s"))
